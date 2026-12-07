@@ -19,6 +19,18 @@ export function ConfirmForm({ menu, staff, date, time, backHref }: Props) {
   const [state, formAction, pending] = useActionState(confirmReservation, initial);
   const { errors, values } = state;
 
+  // 読めない内容では入力を続けさせない（ページ表示時と同じ案内）
+  if (state.status === "unreadable") {
+    return (
+      <div className="notice" role="alert">
+        <p className="notice-text">予約の内容が読み取れませんでした。はじめから選び直してください</p>
+        <Link href="/reserve" className="button">
+          予約の選択へ戻る
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <form action={formAction} className="form" noValidate>
       <input type="hidden" name="menu" value={menu} />
