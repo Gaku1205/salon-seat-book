@@ -7,7 +7,7 @@ import { type CustomerErrors, validateCustomer } from "@/lib/customer";
 import { parseSelection, reserve } from "@/lib/reserve";
 
 export type ConfirmState = {
-  status: "idle" | "invalid" | "full";
+  status: "idle" | "invalid" | "full" | "unreadable";
   errors: CustomerErrors;
   values: { name: string; phone: string; email: string };
 };
@@ -25,8 +25,8 @@ export async function confirmReservation(_prev: ConfirmState, formData: FormData
     date: text(formData, "date"),
     time: text(formData, "time"),
   });
-  // 選んだ内容が読めない（URLを作り替えた等）。選び直しの案内を出す
-  if (!sel) return { status: "full", errors: {}, values };
+  // 選んだ内容が読めない（隠し項目を作り替えた等）。はじめから選び直す案内を出す
+  if (!sel) return { status: "unreadable", errors: {}, values };
 
   const checked = validateCustomer(values);
   if (!checked.ok) return { status: "invalid", errors: checked.errors, values };
